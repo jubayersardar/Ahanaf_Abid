@@ -14,14 +14,32 @@ import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
 import type { Language, PortfolioProject } from './data/portfolio';
 
+export type Theme = 'dark' | 'light';
+
+const THEME_STORAGE_KEY = 'portfolio-theme';
+
+function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') {
+    return 'dark';
+  }
+  const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+  return stored === 'light' || stored === 'dark' ? stored : 'dark';
+}
+
 export default function App() {
   const [lang, setLang] = useState<Language>('bn');
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [selectedProject, setSelectedProject] =
     useState<PortfolioProject | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [prefilledProjectTitle, setPrefilledProjectTitle] = useState<
     string | null
   >(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -50,10 +68,16 @@ export default function App() {
     scrollToContact();
   };
 
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-slate-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-slate-900 transition-colors duration-200 dark:bg-[#09090B] dark:text-zinc-100">
       <Navbar
         lang={lang}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onLanguageChange={setLang}
         onContactClick={scrollToContact}
       />

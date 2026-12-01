@@ -122,47 +122,53 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-zinc-200 bg-white py-16 lg:py-24"
+      className="scroll-mt-20 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Direct details */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-blue-600">
+            <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
               {UI_COPY.contact.kicker[lang]}
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl [text-wrap:balance]">
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-zinc-50 sm:text-4xl [text-wrap:balance]">
               {UI_COPY.contact.heading[lang]}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
+            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-zinc-400">
               {UI_COPY.contact.lead[lang]}
             </p>
 
-            <dl className="mt-10 space-y-6 border-t border-zinc-200 pt-8 text-sm">
+            <dl className="mt-10 space-y-6 border-t border-zinc-200 dark:border-zinc-800 pt-8 text-sm">
               <div>
-                <dt className="text-xs text-slate-500">
+                <dt className="text-xs text-slate-500 dark:text-zinc-400">
                   {UI_COPY.contact.directEmail[lang]}
                 </dt>
                 <dd className="mt-1.5 flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${PROFILE_DATA.email}`}
-                    className="font-mono text-sm font-medium text-slate-950 transition-colors hover:text-blue-600"
+                    className="font-mono text-sm font-medium text-slate-950 dark:text-zinc-50 transition-colors hover:text-blue-600 dark:hover:text-blue-400"
                   >
                     {PROFILE_DATA.email}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-zinc-200 bg-[#FAFAFA] px-3 py-1 text-xs font-medium text-slate-700 whitespace-nowrap shrink-0 transition-colors hover:border-zinc-300 hover:bg-zinc-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#141418] px-3 py-1 text-xs font-medium text-slate-700 dark:text-zinc-300 whitespace-nowrap shrink-0 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                        <Check
+                          className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
+                          aria-hidden="true"
+                        />
                         <span>{UI_COPY.contact.copied[lang]}</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                        <Copy
+                          className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400"
+                          aria-hidden="true"
+                        />
                         <span>{UI_COPY.contact.copyEmail[lang]}</span>
                       </>
                     )}
@@ -171,16 +177,16 @@ export function ContactSection({
               </div>
 
               <div>
-                <dt className="text-xs text-slate-500">
+                <dt className="text-xs text-slate-500 dark:text-zinc-400">
                   {UI_COPY.contact.locationLabel[lang]}
                 </dt>
-                <dd className="mt-1 font-medium text-slate-900">
+                <dd className="mt-1 font-medium text-slate-900 dark:text-zinc-100">
                   {PROFILE_DATA.location[lang]}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-xs text-slate-500">
+                <dt className="text-xs text-slate-500 dark:text-zinc-400">
                   {UI_COPY.contact.socialLabel[lang]}
                 </dt>
                 <dd className="mt-2 flex flex-col gap-2">
@@ -190,15 +196,18 @@ export function ContactSection({
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex w-fit items-center gap-2 text-sm text-slate-700 transition-colors hover:text-blue-600"
+                      className="inline-flex w-fit items-center gap-2 text-sm text-slate-700 dark:text-zinc-300 transition-colors hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      <span className="font-medium text-slate-900">
+                      <span className="font-medium text-slate-900 dark:text-zinc-100">
                         {social.label}
                       </span>
-                      <span className="font-mono text-xs text-slate-500">
+                      <span className="font-mono text-xs text-slate-500 dark:text-zinc-400">
                         {social.handle}
                       </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-500"
+                        aria-hidden="true"
+                      />
                     </a>
                   ))}
                 </dd>
@@ -208,37 +217,34 @@ export function ContactSection({
 
           {/* Right Column: Validated contact form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-6 sm:p-8">
+            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] p-6 sm:p-8">
               {showSuccess && submissions[0] ? (
-                <div
-                  role="status"
-                  className="space-y-5 py-4"
-                >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <div role="status" className="space-y-5 py-4">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
                     <Check className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-slate-950">
+                    <h3 className="text-xl font-semibold text-slate-950 dark:text-zinc-50">
                       {UI_COPY.contact.form.successTitle[lang]}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
                       {UI_COPY.contact.form.successDescription[lang]}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-zinc-200 bg-white p-5 text-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                      <span className="font-medium text-slate-900">
+                  <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-400">
+                      <span className="font-medium text-slate-900 dark:text-zinc-100">
                         {submissions[0].name}
                       </span>
                       <span className="font-mono tabular-nums">
                         {submissions[0].email} · {submissions[0].submittedAt}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs font-medium text-blue-600">
+                    <p className="mt-1.5 text-xs font-medium text-blue-600 dark:text-blue-400">
                       {getProjectTypeLabel(submissions[0].projectType)}
                     </p>
-                    <p className="mt-2 text-slate-700">
+                    <p className="mt-2 text-slate-700 dark:text-zinc-300">
                       {submissions[0].message}
                     </p>
                   </div>
@@ -246,7 +252,7 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={() => setShowSuccess(false)}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-600 cursor-pointer"
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-slate-900 dark:bg-zinc-100 px-5 py-2.5 text-sm font-medium text-white dark:text-zinc-950 transition-colors hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white cursor-pointer"
                   >
                     {UI_COPY.contact.form.sendAnother[lang]}
                   </button>
@@ -257,7 +263,7 @@ export function ContactSection({
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-sm font-medium text-slate-800"
+                        className="block text-sm font-medium text-slate-800 dark:text-zinc-200"
                       >
                         {UI_COPY.contact.form.nameLabel[lang]}
                       </label>
@@ -275,17 +281,17 @@ export function ContactSection({
                           errors.name ? 'contact-name-error' : undefined
                         }
                         placeholder={UI_COPY.contact.form.namePlaceholder[lang]}
-                        className={`mt-2 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                        className={`mt-2 min-h-[44px] w-full rounded-lg border bg-white dark:bg-[#141418] px-3.5 py-2.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 ${
                           errors.name
-                            ? 'border-rose-500 focus:border-rose-600 focus:ring-rose-500/15'
-                            : 'border-zinc-300 focus:border-blue-600 focus:ring-blue-600/15'
+                            ? 'border-rose-500 dark:border-rose-500/80 focus:border-rose-600 focus:ring-rose-500/15'
+                            : 'border-zinc-300 dark:border-zinc-700 focus:border-blue-600 dark:focus:border-blue-500 focus:ring-blue-600/15 dark:focus:ring-blue-500/20'
                         }`}
                       />
                       {errors.name && (
                         <p
                           id="contact-name-error"
                           role="alert"
-                          className="mt-1.5 text-xs font-medium text-rose-600"
+                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
                         >
                           {errors.name}
                         </p>
@@ -295,7 +301,7 @@ export function ContactSection({
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-sm font-medium text-slate-800"
+                        className="block text-sm font-medium text-slate-800 dark:text-zinc-200"
                       >
                         {UI_COPY.contact.form.emailLabel[lang]}
                       </label>
@@ -313,17 +319,17 @@ export function ContactSection({
                           errors.email ? 'contact-email-error' : undefined
                         }
                         placeholder={UI_COPY.contact.form.emailPlaceholder[lang]}
-                        className={`mt-2 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                        className={`mt-2 min-h-[44px] w-full rounded-lg border bg-white dark:bg-[#141418] px-3.5 py-2.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 ${
                           errors.email
-                            ? 'border-rose-500 focus:border-rose-600 focus:ring-rose-500/15'
-                            : 'border-zinc-300 focus:border-blue-600 focus:ring-blue-600/15'
+                            ? 'border-rose-500 dark:border-rose-500/80 focus:border-rose-600 focus:ring-rose-500/15'
+                            : 'border-zinc-300 dark:border-zinc-700 focus:border-blue-600 dark:focus:border-blue-500 focus:ring-blue-600/15 dark:focus:ring-blue-500/20'
                         }`}
                       />
                       {errors.email && (
                         <p
                           id="contact-email-error"
                           role="alert"
-                          className="mt-1.5 text-xs font-medium text-rose-600"
+                          className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
                         >
                           {errors.email}
                         </p>
@@ -334,7 +340,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-type"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-slate-800 dark:text-zinc-200"
                     >
                       {UI_COPY.contact.form.projectTypeLabel[lang]}
                     </label>
@@ -345,7 +351,7 @@ export function ContactSection({
                       onChange={(event) =>
                         handleChange('projectType', event.target.value)
                       }
-                      className="mt-2 min-h-[44px] w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                      className="mt-2 min-h-[44px] w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#141418] px-3.5 py-2.5 text-sm text-slate-900 dark:text-zinc-100 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:focus:ring-blue-500/20"
                     >
                       {UI_COPY.contact.form.projectTypes.map((option) => (
                         <option key={option.value} value={option.value}>
@@ -358,7 +364,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-slate-800 dark:text-zinc-200"
                     >
                       {UI_COPY.contact.form.messageLabel[lang]}
                     </label>
@@ -376,17 +382,17 @@ export function ContactSection({
                         errors.message ? 'contact-message-error' : undefined
                       }
                       placeholder={UI_COPY.contact.form.messagePlaceholder[lang]}
-                      className={`mt-2 w-full rounded-lg border bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`mt-2 w-full rounded-lg border bg-white dark:bg-[#141418] px-3.5 py-3 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 ${
                         errors.message
-                          ? 'border-rose-500 focus:border-rose-600 focus:ring-rose-500/15'
-                          : 'border-zinc-300 focus:border-blue-600 focus:ring-blue-600/15'
+                          ? 'border-rose-500 dark:border-rose-500/80 focus:border-rose-600 focus:ring-rose-500/15'
+                          : 'border-zinc-300 dark:border-zinc-700 focus:border-blue-600 dark:focus:border-blue-500 focus:ring-blue-600/15 dark:focus:ring-blue-500/20'
                       }`}
                     />
                     {errors.message && (
                       <p
                         id="contact-message-error"
                         role="alert"
-                        className="mt-1.5 text-xs font-medium text-rose-600"
+                        className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
                       >
                         {errors.message}
                       </p>
@@ -395,7 +401,7 @@ export function ContactSection({
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-blue-700 dark:hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     <span>{UI_COPY.contact.form.submit[lang]}</span>
@@ -405,8 +411,8 @@ export function ContactSection({
 
               {/* Session submission history when at least one message was sent */}
               {submissions.length > 0 && !showSuccess && (
-                <div className="mt-6 border-t border-zinc-200 pt-5">
-                  <p className="text-xs font-medium text-slate-500">
+                <div className="mt-6 border-t border-zinc-200 dark:border-zinc-800 pt-5">
+                  <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
                     {UI_COPY.contact.form.recentSubmissions[lang]} (
                     <span className="font-mono tabular-nums">
                       {submissions.length}
@@ -417,12 +423,12 @@ export function ContactSection({
                     {submissions.map((item) => (
                       <li
                         key={item.id}
-                        className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"
+                        className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-zinc-400"
                       >
-                        <span className="font-medium text-slate-900">
+                        <span className="font-medium text-slate-900 dark:text-zinc-100">
                           {item.name} · {getProjectTypeLabel(item.projectType)}
                         </span>
-                        <span className="font-mono text-slate-400 tabular-nums">
+                        <span className="font-mono text-slate-400 dark:text-zinc-500 tabular-nums">
                           {item.submittedAt}
                         </span>
                       </li>
